@@ -2,6 +2,14 @@
 
 Base técnica de uma API REST em FastAPI para um e-commerce de produtos gamer.
 
+![Catálogo de Produtos](./assets/catalog.png)
+<br>
+<sub>Catálogo de produtos; Tela inicial do usuário</sub>
+
+![Administração](./assets/admin.png)
+<br>
+<sub>Administração; Tela inicial do administrador/dono da marca</sub>
+
 ## Ambiente local
 
 Requer Python 3.11 ou superior e PostgreSQL. Crie e ative um ambiente virtual, instale as dependências e copie `.env.example` para `.env`:
