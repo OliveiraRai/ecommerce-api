@@ -86,6 +86,10 @@ function AppContent() {
   }
 
   useEffect(() => {
+    if (path === '/') navigate('/catalog')
+  }, [path])
+
+  useEffect(() => {
     function handlePopState() {
       setPath(window.location.pathname)
     }
@@ -114,7 +118,7 @@ function AppContent() {
     const invalidateSession = () => {
       clearSession()
       setSession(null)
-      navigate('/')
+      navigate('/admin')
     }
     window.addEventListener(SESSION_INVALID_EVENT, invalidateSession)
     return () => window.removeEventListener(SESSION_INVALID_EVENT, invalidateSession)
@@ -157,7 +161,7 @@ function AppContent() {
       }
       clearSession()
       setSession(null)
-      if (path !== '/catalog' && path !== '/cart' && path !== '/favorites' && !/^\/catalog\/\d+$/.test(path)) navigate('/')
+      if (path !== '/catalog' && path !== '/cart' && path !== '/favorites' && !/^\/catalog\/\d+$/.test(path)) navigate('/admin')
     }, Math.min(Math.max(0, remaining), 2_147_000_000))
     return () => window.clearTimeout(timeout)
   }, [session, path])
@@ -181,7 +185,7 @@ function AppContent() {
     } finally {
       clearSession()
       setSession(null)
-      navigate('/')
+      navigate('/admin')
     }
   }
 
@@ -204,7 +208,7 @@ function AppContent() {
   }
 
   if (session) return <AdminLayout currentPath="/home" onLogout={logout}><DashboardHome /></AdminLayout>
-  return <LoginPage onLogin={authenticate} />
+  return null
 }
 
 function safeCustomerReturn(): string {

@@ -41,6 +41,7 @@ beforeEach(() => {
 
 describe('admin authentication flow', () => {
   it('preserves the existing login layout and required fields', () => {
+    window.history.replaceState({}, '', '/admin')
     render(<App />)
 
     const card = screen.getByRole('region', { name: 'ADMINISTRAÇÃO' })
@@ -53,6 +54,7 @@ describe('admin authentication flow', () => {
     window.localStorage.setItem('gamer-store.admin-session', 'old persistent session')
     window.sessionStorage.setItem('gamer-store.admin-session', 'old tab session')
     const user = userEvent.setup()
+    window.history.replaceState({}, '', '/admin')
     render(<App />)
     await user.type(screen.getByRole('textbox', { name: 'Usuário' }), 'admin')
     await user.type(screen.getByLabelText('Senha'), 'password')
@@ -70,6 +72,7 @@ describe('admin authentication flow', () => {
 
   it('sends the remember choice and stores the 30-day session in localStorage', async () => {
     const user = userEvent.setup()
+    window.history.replaceState({}, '', '/admin')
     render(<App />)
     await user.type(screen.getByRole('textbox', { name: 'Usuário' }), 'admin')
     await user.type(screen.getByLabelText('Senha'), 'password')
@@ -89,18 +92,20 @@ describe('admin authentication flow', () => {
   it('shows a safe message for invalid credentials and stays on the login screen', async () => {
     vi.mocked(fetch).mockResolvedValueOnce(ok({ detail: 'Invalid username or password' }, 401))
     const user = userEvent.setup()
+    window.history.replaceState({}, '', '/admin')
     render(<App />)
     await user.type(screen.getByRole('textbox', { name: 'Usuário' }), 'admin')
     await user.type(screen.getByLabelText('Senha'), 'wrong')
     await user.click(screen.getByRole('button', { name: 'Entrar' }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Usuário ou senha inválidos.')
-    expect(window.location.pathname).toBe('/')
+    expect(window.location.pathname).toBe('/admin')
   })
 
   it('shows a connection error without treating it as invalid credentials', async () => {
     vi.mocked(fetch).mockRejectedValueOnce(new Error('offline'))
     const user = userEvent.setup()
+    window.history.replaceState({}, '', '/admin')
     render(<App />)
     await user.type(screen.getByRole('textbox', { name: 'Usuário' }), 'admin')
     await user.type(screen.getByLabelText('Senha'), 'password')
@@ -114,6 +119,7 @@ describe('admin authentication flow', () => {
     let resolveRequest!: (value: Response) => void
     vi.mocked(fetch).mockImplementationOnce(() => new Promise((resolve) => { resolveRequest = resolve }))
     const user = userEvent.setup()
+    window.history.replaceState({}, '', '/admin')
     render(<App />)
     await user.type(screen.getByRole('textbox', { name: 'Usuário' }), 'admin')
     await user.type(screen.getByLabelText('Senha'), 'password')
