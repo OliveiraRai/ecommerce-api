@@ -130,3 +130,22 @@ curl -X POST http://127.0.0.1:8000/api/v1/auth/admin/logout -H "Authorization: B
 ```
 
 As dependências e metadados do projeto ficam em `pyproject.toml`; o grupo opcional `dev` contém as ferramentas de teste. `pip` é suficiente para instalar, e ferramentas como `uv` podem gerenciar o mesmo projeto.
+
+## Acesso à Administração
+
+A aplicação possui uma área administrativa dedicada, acessível pela rota `/admin`.
+
+O painel administrativo permite:
+- Gerenciar produtos, incluindo cadastro, edição e exclusão.
+- Gerenciar categorias e marcas.
+- Consultar informações sobre vendas e indicadores do dashboard.
+
+Para fins de demonstração, utilize as seguintes credenciais:
+
+| Campo | Valor |
+|---|---|
+| **URL** | `/admin` |
+| **Usuário** | `admin` |
+| **Senha** | `Safe_password_12` |
+
+> **Observação:** as credenciais são destinadas exclusivamente à avaliação do projeto. A conta administrativa já está previamente configurada e não possui cadastro público.
